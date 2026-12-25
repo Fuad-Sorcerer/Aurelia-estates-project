@@ -1,0 +1,32 @@
+/* Aurelia Estates — Custom Stylesheet */
+:root {
+  --emerald-deep: #0F2C24;
+  --emerald-mid: #184438;
+  --champagne: #C8A25F;
+  --champagne-dark: #A88342;
+  --alabaster: #FAF8F5;
+  --sage-soft: #EBF1EE;
+  --ink: #1A1E1C;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--alabaster);
+  color: var(--ink);
+}
+.font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+.nav-link.active { color: var(--champagne); font-weight: 600; }
+.nav-link.active::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--champagne);
+  margin-top: 2px;
+  border-radius: 2px;
+}
+.property-card:hover .property-img { transform: scale(1.05); }
+.property-img { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+input[type="range"] { accent-color: var(--emerald-deep); }
