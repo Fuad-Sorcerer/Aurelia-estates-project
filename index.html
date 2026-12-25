@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury & Architectural Real Estate — Aurelia Estates</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0F2C24', emeraldMid: '#184438', champagne: '#C8A25F',
+            champagneDark: '#A88342', alabaster: '#FAF8F5', sageSoft: '#EBF1EE', ink: '#1A1E1C'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home" class="min-h-screen flex flex-col overflow-x-hidden">
+
+<header class="sticky top-0 z-40 bg-emeraldDeep/95 backdrop-blur-md text-white border-b border-white/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <button type="button" data-route="home" class="route-btn flex items-center gap-2.5 text-left group focus:outline-none">
+          <span class="w-9 h-9 rounded-lg bg-champagne/20 border border-champagne/50 flex items-center justify-center text-champagne group-hover:bg-champagne group-hover:text-emeraldDeep transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6" />
+            </svg>
+          </span>
+          <div>
+            <span class="font-editorial text-lg sm:text-xl font-semibold tracking-wide block leading-none">AURELIA</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-champagne block mt-0.5">Estates</span>
+          </div>
+        </button>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm text-white/85" aria-label="Main navigation">
+          <button type="button" data-route="home" class="route-btn nav-link hover:text-champagne transition py-1">Home</button>
+          <button type="button" data-route="listings" class="route-btn nav-link hover:text-champagne transition py-1">Properties</button>
+          <button type="button" data-route="neighborhoods" class="route-btn nav-link hover:text-champagne transition py-1">Neighborhoods</button>
+          <button type="button" data-route="calculator" class="route-btn nav-link hover:text-champagne transition py-1">Calculator</button>
+          <button type="button" data-route="agents" class="route-btn nav-link hover:text-champagne transition py-1">Advisors</button>
+          <button type="button" data-route="sell" class="route-btn nav-link hover:text-champagne transition py-1">Sell</button>
+          <button type="button" data-route="insights" class="route-btn nav-link hover:text-champagne transition py-1">Insights</button>
+          <button type="button" data-route="contact" class="route-btn nav-link hover:text-champagne transition py-1">Contact</button>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button type="button" id="openFavoritesBtn" class="relative p-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-white" title="Saved Properties" aria-label="Saved Properties">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="favCountBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-champagne text-emeraldDeep text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button type="button" data-route="sell" class="route-btn hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-champagne hover:bg-champagneDark text-emeraldDeep font-semibold text-sm transition">
+            <span>List Property</span>
+          </button>
+          <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-white" aria-label="Toggle menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="hidden lg:hidden bg-emeraldDeep border-t border-white/10 px-4 py-4 space-y-1">
+      <button type="button" data-route="home" class="route-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm">Home</button>
+      <button type="button" data-route="listings" class="route-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm">Properties</button>
+      <button type="button" data-route="neighborhoods" class="route-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm">Neighborhoods</button>
+      <button type="button" data-route="calculator" class="route-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm">Mortgage &amp; ROI Calculator</button>
+      <button type="button" data-route="agents" class="route-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm">Advisors</button>
+      <button type="button" data-route="sell" class="route-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm">Sell &amp; Valuation</button>
+      <button type="button" data-route="insights" class="route-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm">Market Insights</button>
+      <button type="button" data-route="contact" class="route-btn block w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 text-sm">Contact</button>
+    </div>
+  </header>
+<main class="flex-1">
+<section id="page-home" class="page-section active">
+      <!-- Hero Section -->
+      <div class="relative min-h-[580px] lg:min-h-[660px] flex items-center">
+        <img src="assets/images/hero-villa.jpg" alt="Modern twilight coastal luxury villa with infinity pool" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-emeraldDeep/90 via-emeraldDeep/65 to-emeraldDeep/35"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne/20 border border-champagne/40 text-champagne text-xs font-semibold uppercase tracking-widest mb-5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Curated Architectural Portfolio
+            </span>
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight mb-5">
+              Find a Home Built for How You Actually Live.
+            </h1>
+            <p class="text-white/85 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed">
+              Explore coastal villas, skyline penthouses, historic brownstones, and prime commercial assets with transparent neighborhood data and private advisory.
+            </p>
+          </div>
+
+          <!-- Interactive Quick Search Bar -->
+          <div class="bg-white rounded-2xl shadow-2xl p-4 sm:p-5 max-w-5xl border border-black/5">
+            <div class="flex flex-wrap gap-2 mb-4" id="heroModeTabs">
+              <button type="button" data-mode="all" class="hero-mode-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-emeraldDeep text-white transition">All</button>
+              <button type="button" data-mode="buy" class="hero-mode-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-sageSoft text-emeraldDeep hover:bg-emeraldDeep/10 transition">Buy</button>
+              <button type="button" data-mode="rent" class="hero-mode-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-sageSoft text-emeraldDeep hover:bg-emeraldDeep/10 transition">Rent</button>
+              <button type="button" data-mode="commercial" class="hero-mode-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-sageSoft text-emeraldDeep hover:bg-emeraldDeep/10 transition">Commercial</button>
+            </div>
+            <form id="heroSearchForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+              <div class="lg:col-span-4 relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                <input id="heroQuery" type="text" placeholder="City, district, or property title..." class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+              </div>
+              <div class="lg:col-span-3">
+                <select id="heroType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDeep">
+                  <option value="all">All Property Types</option>
+                  <option value="Villa">Coastal &amp; Modern Villa</option>
+                  <option value="Penthouse">Skyline Penthouse</option>
+                  <option value="Townhouse">Urban Townhouse</option>
+                  <option value="Lakehouse">Lakefront Retreat</option>
+                  <option value="Loft">Industrial Loft</option>
+                  <option value="Commercial">Commercial &amp; Mixed-Use</option>
+                </select>
+              </div>
+              <div class="lg:col-span-3">
+                <select id="heroBudget" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDeep">
+                  <option value="any">Any Price</option>
+                  <option value="1000000">Up to $1,000,000</option>
+                  <option value="2500000">Up to $2,500,000</option>
+                  <option value="5000000">Up to $5,000,000</option>
+                  <option value="10000000">Up to $10,000,000</option>
+                </select>
+              </div>
+              <div class="lg:col-span-2">
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                  <span>Explore</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Highlights Strip -->
+      <div class="bg-emeraldDeep text-white border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div>
+            <div class="font-editorial text-3xl sm:text-4xl text-champagne font-semibold">12</div>
+            <div class="text-xs uppercase tracking-widest text-white/70 mt-1">Signature Listings</div>
+          </div>
+          <div>
+            <div class="font-editorial text-3xl sm:text-4xl text-champagne font-semibold">6</div>
+            <div class="text-xs uppercase tracking-widest text-white/70 mt-1">Curated Districts</div>
+          </div>
+          <div>
+            <div class="font-editorial text-3xl sm:text-4xl text-champagne font-semibold">6</div>
+            <div class="text-xs uppercase tracking-widest text-white/70 mt-1">Senior Advisors</div>
+          </div>
+          <div>
+            <div class="font-editorial text-3xl sm:text-4xl text-champagne font-semibold">100%</div>
+            <div class="text-xs uppercase tracking-widest text-white/70 mt-1">Verified Inspections</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Browse by Architectural Style -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-champagneDark mb-1">Collections</p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-emeraldDeep">Explore by Property Type</h2>
+          </div>
+          <button type="button" data-route="listings" class="route-btn inline-flex items-center gap-1.5 text-sm font-semibold text-emeraldDeep hover:text-champagneDark transition">
+            <span>View Full Catalog</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="homeCategoryGrid"></div>
+      </div>
+
+      <!-- Featured Listings -->
+      <div class="bg-sageSoft/60 py-16 border-y border-emeraldDeep/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-champagneDark mb-1">Featured Portfolio</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-emeraldDeep">Signature Residences</h2>
+            </div>
+            <button type="button" data-route="listings" class="route-btn px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-semibold hover:bg-emeraldMid transition">
+              Browse All 12 Properties
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="homeFeaturedGrid"></div>
+        </div>
+      </div>
+
+      <!-- Neighborhood Spotlight Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="relative rounded-3xl overflow-hidden shadow-xl min-h-[380px] flex items-end">
+          <img src="assets/images/neighborhood-aerial.jpg" alt="Aerial view of Harborview Marina waterfront residential district" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/95 via-emeraldDeep/55 to-transparent"></div>
+          <div class="relative z-10 p-6 sm:p-10 lg:p-12 max-w-2xl text-white">
+            <span class="inline-block px-3 py-1 rounded-full bg-champagne text-emeraldDeep text-xs font-bold uppercase tracking-wider mb-3">District Spotlight</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold mb-3">Harborview Marina &amp; Waterfront</h2>
+            <p class="text-white/85 text-sm sm:text-base mb-6 leading-relaxed">
+              Deep-water slips, coastal jogging promenades, and architect-designed estates minutes from the central cultural corridor. Compare 5-year appreciation trends across all six signature districts.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" data-route="neighborhoods" class="route-btn px-5 py-2.5 rounded-xl bg-champagne hover:bg-champagneDark text-emeraldDeep font-semibold text-sm transition">
+                Explore Neighborhood Guides
+              </button>
+              <button type="button" data-route="calculator" class="route-btn px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm backdrop-blur transition">
+                Run Mortgage &amp; ROI Calculator
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Insights Preview + Newsletter -->
+      <div class="bg-white border-t border-slate-200/70 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-champagneDark mb-1">The Aurelia Journal</p>
+              <h2 class="font-editorial text-3xl font-semibold text-emeraldDeep">Market Intelligence &amp; Design</h2>
+            </div>
+            <button type="button" data-route="insights" class="route-btn inline-flex items-center gap-1.5 text-sm font-semibold text-emeraldDeep hover:text-champagneDark">
+              <span>Read All Articles</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14" id="homeInsightsGrid"></div>
+
+          <!-- Newsletter Box -->
+          <div class="rounded-2xl bg-emeraldDeep text-white p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <h3 class="font-editorial text-2xl sm:text-3xl font-semibold mb-2">Receive Off-Market Pocket Listings</h3>
+              <p class="text-white/75 text-sm">Weekly private previews, architectural releases, and quarterly district reports delivered directly to your inbox.</p>
+            </div>
+            <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+              <input id="newsletterEmail" type="email" required placeholder="Enter your email address" class="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-champagne sm:w-72" />
+              <button type="submit" class="px-6 py-3 rounded-xl bg-champagne hover:bg-champagneDark text-emeraldDeep font-semibold text-sm transition whitespace-nowrap">
+                Join Private List
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+</main>
+<!-- Floating Compare Tray -->
+  <div id="compareBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-emeraldDeep text-white px-5 py-3 rounded-2xl shadow-2xl border border-champagne/40 flex items-center gap-4 max-w-[95vw]">
+    <div class="text-sm"><strong id="compareCount">0</strong>/3 selected to compare</div>
+    <button type="button" id="openCompareModalBtn" class="px-4 py-1.5 rounded-lg bg-champagne hover:bg-champagneDark text-emeraldDeep font-semibold text-xs transition">Compare Now</button>
+    <button type="button" id="clearCompareBtn" class="text-xs text-white/70 hover:text-white underline">Clear</button>
+  </div>
+
+  <!-- Saved Favorites Slide-Over Drawer -->
+  <div id="favoritesDrawer" class="hidden fixed inset-0 z-50">
+    <div id="favoritesBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-editorial text-xl font-semibold text-emeraldDeep">Saved Properties</h3>
+        <button type="button" id="closeFavoritesBtn" class="p-2 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="favoritesList" class="flex-1 overflow-y-auto p-5 space-y-4 custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="compareBackdrop" class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 bg-white rounded-2xl max-w-5xl w-full max-h-[88vh] overflow-hidden flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-editorial text-2xl font-semibold text-emeraldDeep">Side-by-Side Property Comparison</h3>
+        <button type="button" id="closeCompareModalBtn" class="p-2 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="compareTableMount" class="p-6 overflow-auto custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="articleBackdrop" class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-hidden flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <span id="articleModalCat" class="text-xs font-bold uppercase tracking-wider text-champagneDark"></span>
+        <button type="button" id="closeArticleModalBtn" class="p-2 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="articleModalBody" class="p-6 sm:p-8 overflow-y-auto custom-scroll space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-emeraldDeep text-white px-5 py-3.5 rounded-xl shadow-xl border border-champagne/40 text-sm font-medium max-w-sm"></div>
+
+  <!-- Footer -->
+  <footer class="bg-emeraldDeep text-white/80 border-t border-white/10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="font-editorial text-2xl text-white font-semibold mb-2">AURELIA ESTATES</div>
+        <p class="text-xs text-white/65 leading-relaxed">Architectural residential &amp; commercial brokerage connecting discerning buyers with timeless spaces.</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-champagne mb-3">Explore</h4>
+        <ul class="space-y-2 text-sm">
+          <li><button type="button" data-route="listings" class="route-btn hover:text-white transition">All Properties</button></li>
+          <li><button type="button" data-route="neighborhoods" class="route-btn hover:text-white transition">Neighborhood Guides</button></li>
+          <li><button type="button" data-route="calculator" class="route-btn hover:text-white transition">Mortgage &amp; ROI Calculator</button></li>
+          <li><button type="button" data-route="insights" class="route-btn hover:text-white transition">Market Insights</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-champagne mb-3">Services</h4>
+        <ul class="space-y-2 text-sm">
+          <li><button type="button" data-route="sell" class="route-btn hover:text-white transition">Home Valuation</button></li>
+          <li><button type="button" data-route="agents" class="route-btn hover:text-white transition">Private Advisors</button></li>
+          <li><button type="button" data-route="contact" class="route-btn hover:text-white transition">Book a Showing</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-champagne mb-3">Headquarters</h4>
+        <p class="text-sm text-white/75">420 Marina Promenade, Suite 800</p>
+        <p class="text-sm text-white/75 mt-1">advisory@aureliaestates.example</p>
+        <p class="text-xs text-white/50 mt-4">&copy; 2026 Aurelia Estates. Showcase Real Estate Platform.</p>
+      </div>
+    </div>
+  </footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
